@@ -30,7 +30,7 @@ uv run afe-budget examples/rtd-frontend.json --format markdown
 
 Without `--format markdown`, the command prints JSON. Use `--output report.md` to write to a file, and use `-` as the input path to read JSON from stdin.
 
-The included design is illustrative. Its 16-bit ADC is deliberately noisier than ideal: the example shows how the tool flags the gap between converter resolution and noise-limited resolution.
+The included design is illustrative: even with an ideal 16-bit ADC model, total output noise limits the usable resolution to about 13 bits.
 
 ## Input
 
@@ -38,13 +38,13 @@ Designs are JSON objects. The full example is in [`examples/rtd-frontend.json`](
 
 | Section | Fields | Meaning |
 | --- | --- | --- |
-| `sensor` | `min_v`, `max_v`, `signal_bandwidth_hz`, `source_resistance_ohm`, `noise_density_v_per_sqrt_hz` | Sensor output range, signal bandwidth, source resistance, and input-referred noise density. |
-| `amplifier` | `gain_v_per_v`, `gain_error_percent`, `noise_density_v_per_sqrt_hz`, `bandwidth_hz` (optional), `output_min_v`, `output_max_v` | Positive voltage gain, symmetric worst-case gain error, closed-loop bandwidth, output swing, and input-referred noise density. |
+| `sensor` | `min_v`, `max_v`, `signal_bandwidth_hz`, `source_resistance_ohm` (optional, default 0), `noise_density_v_per_sqrt_hz` (optional, default 0) | Sensor output range, signal bandwidth, source resistance, and input-referred noise density. |
+| `amplifier` | `gain_v_per_v`, `gain_error_percent` (optional, default 0), `noise_density_v_per_sqrt_hz` (optional, default 0), `bandwidth_hz` (optional), `output_min_v`, `output_max_v` | Positive voltage gain, symmetric worst-case gain error, closed-loop bandwidth, output swing, and input-referred noise density. |
 | `filter` | `cutoff_hz` | Cutoff of a first-order RC low-pass filter. |
 | `adc` | `bits`, `input_min_v`, `input_max_v`, `sampling_rate_hz` (optional) | Ideal ADC resolution, input span, and sampling rate. |
 | top level | `name` (optional), `temperature_k` (optional, default 300) | Design label and temperature for source-resistor thermal noise. |
 
-All fields use SI base units except `gain_error_percent`. Unknown fields, non-finite values, non-positive gain, non-positive spans, and invalid ADC bit counts are rejected.
+All numeric fields use SI base units except `gain_error_percent`. Unknown fields, non-finite values, non-positive gain, non-positive spans, and invalid ADC bit counts are rejected.
 
 ## Output
 

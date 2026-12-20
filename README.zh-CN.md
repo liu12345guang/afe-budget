@@ -30,7 +30,7 @@ uv run afe-budget examples/rtd-frontend.json --format markdown
 
 不加 `--format markdown` 时默认输出 JSON；`--output report.md` 可写入文件；输入路径写 `-` 可从标准输入读取 JSON。
 
-仓库里的设计是示例。它的 16 位 ADC 故意设置得比理想情况更“安静”，用来展示工具如何指出“ADC 位数”与“噪声受限有效位数”之间的差距。
+仓库里的设计是示例：即使 ADC 被建模为理想 16 位，总输出噪声仍会把有效分辨率限制在约 13 位；工具会显示“ADC 位数”与“噪声受限有效位数”的差距。
 
 ## 输入
 
@@ -38,13 +38,13 @@ uv run afe-budget examples/rtd-frontend.json --format markdown
 
 | 区块 | 字段 | 含义 |
 | --- | --- | --- |
-| `sensor` | `min_v`, `max_v`, `signal_bandwidth_hz`, `source_resistance_ohm`, `noise_density_v_per_sqrt_hz` | 传感器输出范围、信号带宽、源电阻、输入折合噪声密度。 |
-| `amplifier` | `gain_v_per_v`, `gain_error_percent`, `noise_density_v_per_sqrt_hz`, `bandwidth_hz`（可选）, `output_min_v`, `output_max_v` | 正电压增益、对称最坏增益误差、闭环带宽、输出摆幅、输入折合噪声密度。 |
+| `sensor` | `min_v`, `max_v`, `signal_bandwidth_hz`, `source_resistance_ohm`（可选，默认 0）, `noise_density_v_per_sqrt_hz`（可选，默认 0） | 传感器输出范围、信号带宽、源电阻、输入折合噪声密度。 |
+| `amplifier` | `gain_v_per_v`, `gain_error_percent`（可选，默认 0）, `noise_density_v_per_sqrt_hz`（可选，默认 0）, `bandwidth_hz`（可选）, `output_min_v`, `output_max_v` | 正电压增益、对称最坏增益误差、闭环带宽、输出摆幅、输入折合噪声密度。 |
 | `filter` | `cutoff_hz` | 一阶 RC 低通截止频率。 |
 | `adc` | `bits`, `input_min_v`, `input_max_v`, `sampling_rate_hz`（可选） | 理想 ADC 位数、输入跨度、采样率。 |
 | 顶层 | `name`（可选）, `temperature_k`（可选，默认 300） | 设计名称、源电阻热噪声计算所用温度。 |
 
-除 `gain_error_percent` 外均使用 SI 基本单位。未知字段、非有限数值、非正增益、非正跨度、非法 ADC 位数都会被拒绝。
+除 `gain_error_percent` 外，数值字段均使用 SI 基本单位。未知字段、非有限数值、非正增益、非正跨度、非法 ADC 位数都会被拒绝。
 
 ## 输出
 
