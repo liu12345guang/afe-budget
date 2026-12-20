@@ -1,0 +1,28 @@
+{
+  "name": "RTD front-end example",
+  "sensor": {
+    "min_v": 0.008,
+    "max_v": 0.05,
+    "signal_bandwidth_hz": 100.0,
+    "source_resistance_ohm": 1000.0,
+    "noise_density_v_per_sqrt_hz": 5e-8
+  },
+  "amplifier": {
+    "gain_v_per_v": 40.0,
+    "gain_error_percent": 1.0,
+    "noise_density_v_per_sqrt_hz": 2e-8,
+    "bandwidth_hz": 20000.0,
+    "output_min_v": 0.1,
+    "output_max_v": 3.2
+  },
+  "filter": {
+    "cutoff_hz": 1000.0
+  },
+  "adc": {
+    "bits": 16,
+    "input_min_v": 0.0,
+    "input_max_v": 2.5,
+    "sampling_rate_hz": 10000.0
+  },
+  "temperature_k": 300.0
+}
